@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router";
-import { Heart, Menu, X, Instagram, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { Heart, Menu, X, Instagram, Facebook, MapPin, Phone, Mail } from "lucide-react";
 import alpaLogo from "../../assets/images/alpa-logo.png";
 
 const C = {
@@ -17,16 +17,18 @@ const C = {
 const BODY_FONT  = "'Montserrat', sans-serif";
 
 const NAV_ITEMS = [
-  { label: "Adoção",         to: "/adocao"       },
-  { label: "Voluntariado",   to: "/voluntariado"  },
-  { label: "Resgates",       to: "/resgates"      },
-  { label: "Parceiros",      to: "/parceiros"     },
-  { label: "Transparência",  to: "/transparencia" },
+  { label: "Adoção",           to: "/adocao"          },
+  { label: "Conscientização",  to: "/conscientizacao" },
+  { label: "Voluntariado",     to: "/voluntariado"    },
+  { label: "Resgates",         to: "/resgates"        },
+  { label: "Parceiros",        to: "/parceiros"       },
+  { label: "Transparência",    to: "/transparencia"   },
 ];
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: BODY_FONT }}>
@@ -65,6 +67,7 @@ export default function Layout() {
             {/* Donate CTA */}
             <div className="hidden md:block">
               <button
+                onClick={() => navigate("/doacoes")}
                 className="px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95"
                 style={{ background: C.gold, color: C.navy }}
               >
@@ -112,6 +115,7 @@ export default function Layout() {
               </NavLink>
             ))}
             <button
+              onClick={() => { setMenuOpen(false); navigate("/doacoes"); }}
               className="mt-3 px-5 py-2.5 rounded-full text-sm font-bold flex items-center justify-center gap-2"
               style={{ background: C.gold, color: C.navy }}
             >
@@ -136,15 +140,22 @@ export default function Layout() {
                 <div className="flex items-center gap-2 mb-4">
                   <img src={alpaLogo} alt="ALPA – Associação Lafaietense de Proteção aos Animais" className="h-10 w-auto" />
                 </div>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(155,173,184,0.55)" }}>
-                  Fundada em 2012, dedicada ao resgate, cuidado e adoção responsável em Conselheiro Lafaiete/MG.
+                <p className="text-sm leading-relaxed mb-2" style={{ color: "rgba(155,173,184,0.55)" }}>
+                  Desde 1999, dedicada ao resgate, cuidado e adoção responsável em Conselheiro Lafaiete/MG.
+                </p>
+                <p className="text-xs leading-relaxed mb-5" style={{ color: "rgba(155,173,184,0.4)" }}>
+                  Organização sem fins lucrativos, coadjuvante do poder público. Não possuímos abrigo próprio — atuamos com rede de voluntários e lares temporários.
                 </p>
                 <div className="flex gap-3">
-                  {[<Instagram className="w-4 h-4"/>, <Facebook className="w-4 h-4"/>, <Youtube className="w-4 h-4"/>].map((icon, i) => (
-                    <button key={i} className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110"
+                  {[
+                    { icon: <Instagram className="w-4 h-4"/>, href: "https://www.instagram.com/alpaong/" },
+                    { icon: <Facebook className="w-4 h-4"/>,  href: "https://www.facebook.com/people/ALPA-Associa%C3%A7%C3%A3o-Lafaietense-de-Prote%C3%A7%C3%A3o-aos-Animais/100064317506400/" },
+                  ].map(({ icon, href }, i) => (
+                    <a key={i} href={href} target="_blank" rel="noreferrer"
+                      className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110"
                       style={{ background: "rgba(213,182,112,0.1)", color: C.gold }}>
                       {icon}
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -152,7 +163,7 @@ export default function Layout() {
               <div>
                 <h5 className="font-bold mb-4 text-xs uppercase tracking-wider" style={{ color: C.gold }}>Páginas</h5>
                 <ul className="flex flex-col gap-2.5">
-                  {NAV_ITEMS.map(({ label, to }) => (
+                  {[...NAV_ITEMS, { label: "Doações", to: "/doacoes" }].map(({ label, to }) => (
                     <li key={to}>
                       <NavLink to={to} className="text-sm transition-colors"
                         style={({ isActive }) => ({ color: isActive ? C.goldLight : "rgba(155,173,184,0.55)" })}>
@@ -196,7 +207,7 @@ export default function Layout() {
         <div style={{ borderTop: `1px solid ${C.border}` }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs" style={{ color: "rgba(155,173,184,0.35)" }}>
-              © 2025 ALPA – Associação Lafaietense de Proteção aos Animais · CNPJ 12.345.678/0001-90
+              © 2025 ALPA – Associação Lafaietense de Proteção aos Animais · CNPJ 16.784.137/0001-14
             </p>
             <div className="flex gap-5">
               {["Política de Privacidade", "Termos de Uso"].map((t) => (

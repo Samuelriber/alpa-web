@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HandHeart, Users, Utensils, Heart, Camera, Car, Stethoscope, CheckCircle } from "lucide-react";
+import { HandHeart, Users, Utensils, Heart, Camera, Car, Stethoscope, CheckCircle, Home } from "lucide-react";
 
 const C = {
   gold:      "#BD9458",
@@ -19,10 +19,10 @@ const SERIF = "'Bestigia', Georgia, serif";
 const AREAS = [
   { icon: <Users      className="w-6 h-6" />, title: "Cuidados diretos",    desc: "Banho, tosa, passeios, socialização e cuidados pós-cirúrgicos.", color: C.teal },
   { icon: <Car        className="w-6 h-6" />, title: "Transporte",          desc: "Levar animais a consultas, resgates e feiras de adoção.", color: "#5B3A8C" },
-  { icon: <Utensils   className="w-6 h-6" />, title: "Alimentação",         desc: "Preparar e distribuir alimentos para os animais no abrigo.", color: "#B8953E" },
+  { icon: <Utensils   className="w-6 h-6" />, title: "Alimentação",         desc: "Preparar e distribuir alimentos para os animais em lares temporários.", color: "#B8953E" },
   { icon: <Camera     className="w-6 h-6" />, title: "Comunicação",         desc: "Fotografia, redes sociais, design e captação de histórias.", color: "#2E6472" },
   { icon: <Stethoscope className="w-6 h-6" />, title: "Saúde Animal",       desc: "Auxiliar veterinários, aplicação de remédios e curativos.", color: "#6B4A2C" },
-  { icon: <HandHeart  className="w-6 h-6" />, title: "Eventos e Feiras",    desc: "Organizar e apoiar feiras de adoção e campanhas de arrecadação.", color: C.navy },
+  { icon: <Home       className="w-6 h-6" />, title: "Lar Temporário",      desc: "Acolha um animal resgatado em sua casa até que ele seja adotado. Não temos abrigo próprio — essa é a nossa base.", color: C.navy },
 ];
 
 const DEPOIMENTOS = [

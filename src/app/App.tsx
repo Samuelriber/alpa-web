@@ -6,6 +6,8 @@ import VoluntariadoPage from "./pages/VoluntariadoPage";
 import ResgatesPage    from "./pages/ResgatesPage";
 import ParceirosPage   from "./pages/ParceirosPage";
 import TransparenciaPage from "./pages/TransparenciaPage";
+import ConscientizacaoPage from "./pages/ConscientizacaoPage";
+import DoacoesPage     from "./pages/DoacoesPage";
 
 /* MARKER-MAKE-KIT-INVOKED */
 
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="resgates"     element={<ResgatesPage />} />
           <Route path="parceiros"    element={<ParceirosPage />} />
           <Route path="transparencia" element={<TransparenciaPage />} />
+          <Route path="conscientizacao" element={<ConscientizacaoPage />} />
+          <Route path="doacoes"      element={<DoacoesPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,4 +1,5 @@
-import { Shield, Lock, FileText, TrendingUp, CheckCircle, Download, Eye } from "lucide-react";
+import { useNavigate } from "react-router";
+import { Shield, Lock, FileText, TrendingUp, CheckCircle, Download, Eye, PawPrint, Stethoscope, Scissors, HeartHandshake } from "lucide-react";
 
 const C = {
   gold:      "#BD9458",
@@ -14,6 +15,13 @@ const C = {
 } as const;
 
 const SERIF = "'Bestigia', Georgia, serif";
+
+const ACOES_DO_MES = [
+  { icon: <PawPrint className="w-6 h-6" />,      valor: "22",  label: "Resgates realizados" },
+  { icon: <HeartHandshake className="w-6 h-6" />, valor: "17",  label: "Adoções concluídas" },
+  { icon: <Scissors className="w-6 h-6" />,       valor: "34",  label: "Castrações realizadas" },
+  { icon: <Stethoscope className="w-6 h-6" />,    valor: "58",  label: "Atendimentos veterinários" },
+];
 
 const RELATORIOS = [
   { mes:"Maio 2025",     arrecadado:"R$ 42.300", gasto:"R$ 39.400", animais:48, status:"Disponível" },
@@ -32,14 +40,15 @@ const DESTINOS = [
 ];
 
 const CERTIFICACOES = [
-  "CNPJ ativo — 12.345.678/0001-90",
-  "Declaração de Utilidade Pública Municipal",
-  "Auditoria externa anual — Ernst & Young",
-  "Certificado de ONG Transparente 2024",
-  "Integrada ao Portal da Transparência de Lafaiete",
+  "CNPJ ativo — 16.784.137/0001-14",
+  "Organização sem fins lucrativos",
+  "Afiliada à FEBRACA — Federação Brasileira da Causa Animal",
+  "Coadjuvante do poder público municipal",
+  "Atuação 100% voluntária, sem abrigo próprio",
 ];
 
 export default function TransparenciaPage() {
+  const navigate = useNavigate();
   return (
     <>
       {/* Hero */}
@@ -83,14 +92,42 @@ export default function TransparenciaPage() {
                 Relatórios completos, recibos de doação e acompanhamento do impacto.
               </p>
             </div>
-            <button className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105"
+            <button disabled title="Em breve"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full font-bold text-sm cursor-not-allowed opacity-60"
               style={{ background: C.gold, color: C.navy }}>
-              <Lock className="w-4 h-4" /> Acessar como Doador
+              <Lock className="w-4 h-4" /> Login — Em breve
             </button>
-            <p className="text-xs" style={{ color: "rgba(189,148,88,0.45)" }}>
-              Ainda não doa?{" "}
-              <span className="underline cursor-pointer" style={{ color: C.gold }}>Faça sua primeira doação</span>
+            <p className="text-xs text-center" style={{ color: "rgba(189,148,88,0.45)" }}>
+              As ações do mês já estão públicas abaixo, sem necessidade de login.{" "}
+              <span className="underline cursor-pointer" onClick={() => navigate("/doacoes")} style={{ color: C.gold }}>Faça sua primeira doação</span>
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Ações do mês — público, sem necessidade de login */}
+      <section className="py-16 px-4" style={{ background: C.surface }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4"
+              style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}>
+              <CheckCircle className="w-3 h-3" /> Acesso público — sem login
+            </div>
+            <h2 className="text-3xl font-bold" style={{ fontFamily: SERIF, color: C.text }}>Ações realizadas em Junho/2025</h2>
+            <p className="mt-2 max-w-lg mx-auto" style={{ color: C.textMuted }}>
+              Um resumo do que a ALPA fez neste mês, atualizado continuamente e visível para qualquer visitante.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {ACOES_DO_MES.map((a) => (
+              <div key={a.label} className="p-6 rounded-2xl border text-center" style={{ background: C.navy, borderColor: C.border }}>
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3" style={{ background: C.gold, color: C.navy }}>
+                  {a.icon}
+                </div>
+                <div className="text-3xl font-black mb-1" style={{ color: C.text, fontFamily: SERIF }}>{a.valor}</div>
+                <div className="text-xs" style={{ color: C.textMuted }}>{a.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -188,7 +225,7 @@ export default function TransparenciaPage() {
         <p className="max-w-md mx-auto mb-6" style={{ color: C.textMuted }}>
           Com R$ 50/mês você sustenta a alimentação de 3 animais. Com R$ 150, uma castração completa.
         </p>
-        <button className="px-8 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105 hover:shadow-xl"
+        <button onClick={() => navigate("/doacoes")} className="px-8 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105 hover:shadow-xl"
           style={{ background: C.gold, color: C.navy }}>
           Quero ser doador mensal
         </button>

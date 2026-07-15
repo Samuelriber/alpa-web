@@ -4,6 +4,7 @@ import {
   Heart, PawPrint, AlertTriangle, Phone,
   ChevronRight, HandHeart, Utensils, Users,
   Lock, Star, ArrowRight, Shield, Zap,
+  BookOpen, Scissors, Megaphone, Home,
 } from "lucide-react";
 
 const C = {
@@ -64,10 +65,10 @@ export default function HomePage() {
               <Star className="w-3 h-3" /> Animais esperando por você
             </div>
             <h1 className="text-5xl md:text-7xl text-white mb-6" style={{ fontFamily: SERIF, fontWeight: 900, lineHeight: 1.12 }}>
-              Toda{" "}<em style={{ color: C.gold }}>vida</em><br />importa.
+              Sua atitude pode <em style={{ color: C.gold }}>transformar</em> uma vida inteira.
             </h1>
             <p className="text-lg md:text-xl mb-10 max-w-xl leading-relaxed" style={{ color: "rgba(249,249,221,0.75)" }}>
-              A ALPA resgata, cuida e promove a adoção responsável de animais em Conselheiro Lafaiete e região desde 2012.
+              A ALPA resgata, cuida e promove a adoção responsável de animais em Conselheiro Lafaiete e região desde 1999.
             </p>
             <div className="flex flex-wrap gap-8 mb-10">
               {[{ value:"1.400+", label:"Resgates" }, { value:"820+", label:"Adoções" }, { value:"180+", label:"Voluntários" }].map(s => (
@@ -78,7 +79,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="flex flex-wrap gap-3">
-              <button onClick={() => navigate("/adocao")}
+              <button onClick={() => navigate("/doacoes")}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105 hover:shadow-xl active:scale-95"
                 style={{ background: C.gold, color: C.navy }}>
                 <Heart className="w-4 h-4" /> Fazer uma doação
@@ -134,9 +135,9 @@ export default function HomePage() {
                   <p className="text-xs font-semibold mb-2" style={{ color: C.gold }}>{animal.breed}</p>
                   <p className="text-sm mb-4 leading-relaxed flex-1" style={{ color: C.textMuted }}>{animal.desc}</p>
                   <div className="flex gap-2">
-                    <button className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-90 active:scale-95"
+                    <button onClick={() => navigate("/adocao")} className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-90 active:scale-95"
                       style={{ background: C.gold, color: C.navy }}>Adotar</button>
-                    <button className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
+                    <button onClick={() => navigate("/doacoes")} className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
                       style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(115,80,48,0.18)" }}>Apadrinhar</button>
                   </div>
                 </div>
@@ -198,6 +199,51 @@ export default function HomePage() {
                 <Phone className="w-4 h-4" /> Chamar Resgate
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ CONSCIENTIZAÇÃO ══ */}
+      <section id="conscientizacao" className="py-20" style={{ background: C.surface }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4"
+              style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}>
+              <BookOpen className="w-3 h-3" /> Conscientização
+            </div>
+            <h2 className="text-4xl md:text-5xl mb-4" style={{ fontFamily: SERIF, color: C.text, fontWeight: 700 }}>
+              Informação também salva vidas
+            </h2>
+            <p style={{ color: C.textMuted }} className="max-w-lg mx-auto">
+              Conteúdo educativo sobre proteção animal, adoção responsável e combate aos maus-tratos.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { icon:<Shield className="w-6 h-6"/>,    title:"Proteção Animal",      desc:"Entenda seus direitos e deveres na defesa dos animais." },
+              { icon:<Home className="w-6 h-6"/>,       title:"Posse Responsável",    desc:"O que muda na vida de quem decide ter um animal de estimação." },
+              { icon:<Scissors className="w-6 h-6"/>,   title:"Castração",            desc:"Por que castrar é o principal ato de amor e controle populacional." },
+              { icon:<Megaphone className="w-6 h-6"/>,  title:"Combate a Maus-tratos",desc:"Como identificar, denunciar e agir contra a crueldade animal." },
+            ].map((item) => (
+              <div key={item.title}
+                onClick={() => navigate("/conscientizacao")}
+                className="p-6 rounded-2xl border transition-all duration-200 hover:scale-[1.02] cursor-pointer group"
+                style={{ background: C.navy, borderColor: C.border }}
+                onMouseEnter={e => (e.currentTarget.style.borderColor = C.gold)}
+                onMouseLeave={e => (e.currentTarget.style.borderColor = C.border)}>
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110"
+                  style={{ background: C.gold, color: C.navy }}>{item.icon}</div>
+                <h3 className="font-bold text-lg mb-2" style={{ color: C.text }}>{item.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: C.textMuted }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <button onClick={() => navigate("/conscientizacao")}
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold border-2 transition-all hover:scale-105 text-sm"
+              style={{ borderColor: C.gold, color: C.gold, background: "rgba(189,148,88,0.06)" }}>
+              Ver todo o conteúdo educativo <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </section>

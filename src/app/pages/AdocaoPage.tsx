@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { PawPrint, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 
 const C = {
@@ -30,6 +31,7 @@ const ANIMALS = [
 const FILTERS = ["Todos", "Cão", "Cadela", "Gato", "Gata"];
 
 export default function AdocaoPage() {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState("Todos");
   const [search, setSearch] = useState("");
 
@@ -134,9 +136,11 @@ export default function AdocaoPage() {
                     <p className="text-xs font-semibold mb-2" style={{ color: C.gold }}>{animal.breed}</p>
                     <p className="text-sm mb-4 leading-relaxed flex-1" style={{ color: C.textMuted }}>{animal.desc}</p>
                     <div className="flex gap-2">
-                      <button className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-90 active:scale-95"
-                        style={{ background: C.gold, color: C.navy }}>Adotar</button>
-                      <button className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
+                      <a href={`https://wa.me/5531999990000?text=${encodeURIComponent(`Olá! Tenho interesse em adotar o(a) ${animal.name}.`)}`}
+                        target="_blank" rel="noreferrer"
+                        className="flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all hover:opacity-90 active:scale-95"
+                        style={{ background: C.gold, color: C.navy }}>Adotar</a>
+                      <button onClick={() => navigate("/doacoes")} className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
                         style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(115,80,48,0.18)" }}>Apadrinhar</button>
                     </div>
                   </div>
@@ -151,10 +155,12 @@ export default function AdocaoPage() {
       <section className="py-16 text-center" style={{ background: C.surface }}>
         <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: SERIF, color: C.text }}>Quer adotar mas ainda tem dúvidas?</h2>
         <p className="mb-6 max-w-md mx-auto" style={{ color: C.textMuted }}>Nossa equipe está pronta para te orientar no processo de adoção responsável.</p>
-        <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105"
+        <a href="https://wa.me/5531999990000?text=Ol%C3%A1!%20Tenho%20d%C3%BAvidas%20sobre%20o%20processo%20de%20ado%C3%A7%C3%A3o."
+          target="_blank" rel="noreferrer"
+          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105"
           style={{ background: C.gold, color: C.navy }}>
           Falar com a equipe <ChevronRight className="w-4 h-4" />
-        </button>
+        </a>
       </section>
     </>
   );
