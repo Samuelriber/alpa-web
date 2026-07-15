@@ -2,19 +2,19 @@ import { useState } from "react";
 import { AlertTriangle, Phone, MapPin, Clock, CheckCircle, Zap, Shield } from "lucide-react";
 
 const C = {
-  gold:      "#D5B670",
-  goldLight: "#E8D4A0",
-  navy:      "#14283A",
-  navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  bg:        "#0E0E10",
-  surface:   "#131C28",
-  text:      "#F0E6CC",
-  textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  gold:      "#BD9458",
+  goldLight: "#D7BF9B",
+  navy:      "#114D5B",
+  navyDark:  "#0C3640",
+  teal:      "#735030",
+  bg:        "#0A1518",
+  surface:   "#0F2830",
+  text:      "#F9F9DD",
+  textMuted: "#A8BDB0",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const SERIF = "'Playfair Display', Georgia, serif";
+const SERIF = "'Bestigia', Georgia, serif";
 
 const STEPS = [
   { n:"01", title:"Registre o ocorrido",    desc:"Descreva o animal, localização e situação. Fotos ajudam muito." },
@@ -32,8 +32,8 @@ const RECENTES = [
 ];
 
 const statusStyle: Record<string, { bg: string; text: string; label: string }> = {
-  resolvido:    { bg: "rgba(36,78,87,0.3)",     text: C.goldLight, label: "Resolvido" },
-  em_cuidado:   { bg: "rgba(213,182,112,0.12)", text: C.gold,      label: "Em cuidado" },
+  resolvido:    { bg: "rgba(115,80,48,0.3)",    text: C.goldLight, label: "Resolvido" },
+  em_cuidado:   { bg: "rgba(189,148,88,0.12)", text: C.gold,      label: "Em cuidado" },
   investigando: { bg: "rgba(224,82,82,0.15)",   text: "#F87171",   label: "Investigando" },
 };
 
@@ -77,7 +77,7 @@ export default function ResgatesPage() {
             <p className="text-sm mb-6" style={{ color: "rgba(252,165,165,0.65)" }}>
               Atropelamentos, maus-tratos e resgates urgentes
             </p>
-            <div className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "rgba(213,182,112,0.08)", border: `1px solid ${C.border}` }}>
+            <div className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "rgba(189,148,88,0.08)", border: `1px solid ${C.border}` }}>
               <Shield className="w-4 h-4 flex-shrink-0" style={{ color: C.gold }} />
               <span className="text-xs" style={{ color: C.textMuted }}>Denúncia anônima: <strong style={{ color: C.gold }}>(31) 99998-0000</strong></span>
             </div>
@@ -153,7 +153,7 @@ export default function ResgatesPage() {
                   style={{ background: C.surface, borderColor: C.border, color: C.text }}
                   value={denunciaForm.contato} onChange={e => setDenunciaForm({ ...denunciaForm, contato: e.target.value })} />
               </div>
-              <div className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "rgba(213,182,112,0.06)", border: `1px solid ${C.border}` }}>
+              <div className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "rgba(189,148,88,0.06)", border: `1px solid ${C.border}` }}>
                 <Clock className="w-4 h-4 flex-shrink-0" style={{ color: C.gold }} />
                 <p className="text-xs" style={{ color: C.textMuted }}>Nossa equipe analisa todas as denúncias em até 2 horas.</p>
               </div>

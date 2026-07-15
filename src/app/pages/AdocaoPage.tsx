@@ -2,19 +2,19 @@ import { useState } from "react";
 import { PawPrint, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 
 const C = {
-  gold:      "#D5B670",
-  goldLight: "#E8D4A0",
-  navy:      "#14283A",
-  navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  bg:        "#0E0E10",
-  surface:   "#131C28",
-  text:      "#F0E6CC",
-  textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  gold:      "#BD9458",
+  goldLight: "#D7BF9B",
+  navy:      "#114D5B",
+  navyDark:  "#0C3640",
+  teal:      "#735030",
+  bg:        "#0A1518",
+  surface:   "#0F2830",
+  text:      "#F9F9DD",
+  textMuted: "#A8BDB0",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const SERIF = "'Playfair Display', Georgia, serif";
+const SERIF = "'Bestigia', Georgia, serif";
 
 const ANIMALS = [
   { id:1,  name:"Bolinha",  age:"2 anos",  breed:"Vira-lata",     tag:"Disponível", tagBg:C.teal,     tagText:"#fff", img:"https://images.unsplash.com/photo-1653356162165-ed104b1f90cb?w=400&h=400&fit=crop", desc:"Dócil, brincalhão e adora crianças. Vacinado e castrado.", type:"Cão" },
@@ -53,7 +53,7 @@ export default function AdocaoPage() {
         <div className="max-w-7xl mx-auto text-center">
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6"
-            style={{ background: "rgba(213,182,112,0.12)", color: C.gold }}
+            style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}
           >
             <PawPrint className="w-3 h-3" />
             Portal de Adoção
@@ -86,7 +86,7 @@ export default function AdocaoPage() {
                   onClick={() => setFilter(f)}
                   className="px-4 py-2 rounded-full text-xs font-bold transition-all duration-200"
                   style={{
-                    background: filter === f ? C.gold : "rgba(213,182,112,0.08)",
+                    background: filter === f ? C.gold : "rgba(189,148,88,0.08)",
                     color:      filter === f ? C.navy : C.textMuted,
                     border:     `1px solid ${filter === f ? C.gold : C.border}`,
                   }}
@@ -137,7 +137,7 @@ export default function AdocaoPage() {
                       <button className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-90 active:scale-95"
                         style={{ background: C.gold, color: C.navy }}>Adotar</button>
                       <button className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
-                        style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(36,78,87,0.18)" }}>Apadrinhar</button>
+                        style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(115,80,48,0.18)" }}>Apadrinhar</button>
                     </div>
                   </div>
                 </div>

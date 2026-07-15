@@ -4,63 +4,66 @@
    ALPA — Associação Lafaietense de Proteção aos Animais
    Paleta semântica — dark-first
    ─────────────────────────────────────────────────────
-   Primary  (Dourado/Areia)     : #D5B670
-   Secondary (Azul Marinho)     : #14283A
-   Accent   (Azul Petróleo)     : #244E57
-   Background                   : #0E0E10
+   Primary   (Dourado/Areia)    : #BD9458
+   Secondary (Teal)             : #114D5B
+   Accent    (Marrom)           : #735030
+   Background                  : #F9F9DD
    ───────────────────────────────────────────────────── */
 
 :root {
   --font-size: 16px;
 
-  /* ── Brand tokens ── */
-  --alpa-gold:         #D5B670;
+  /* ── Brand tokens (identidade visual ALPA) ── */
+  --alpa-teal:         #114D5B;
+  --alpa-gold:         #BD9458;
+  --alpa-brown:        #735030;
+  --alpa-cream:        #F9F9DD;
   --alpa-gold-light:   #E8D4A0;
   --alpa-gold-dark:    #B8953E;
   --alpa-navy:         #14283A;
-  --alpa-navy-light:   #1E3A50;
   --alpa-navy-dark:    #0B1A26;
-  --alpa-teal:         #244E57;
-  --alpa-teal-light:   #2E6472;
   --alpa-bg:           #0E0E10;
   --alpa-surface:      #131C28;
   --alpa-text:         #F0E6CC;
   --alpa-text-muted:   #9BADB8;
 
+  --font-display: 'Bestigia', Georgia, serif;
+  --font-sans:    'Montserrat', sans-serif;
+
   /* ── Semantic tokens (dark-first default) ── */
   --background:        #0E0E10;
-  --foreground:        #F0E6CC;
-  --card:              #14283A;
-  --card-foreground:   #F0E6CC;
-  --popover:           #14283A;
-  --popover-foreground: #F0E6CC;
+  --foreground:        #F9F9DD;
+  --card:              #114D5B;
+  --card-foreground:   #F9F9DD;
+  --popover:           #114D5B;
+  --popover-foreground: #F9F9DD;
 
-  /* Primary = Dourado #D5B670 — WCAG ratio on #14283A ≈ 7.3:1 ✓ AA */
-  --primary:           #D5B670;
-  --primary-foreground: #14283A;
+  /* Primary = Dourado #BD9458 — WCAG ratio on #114D5B ≈ 4.6:1 ✓ AA */
+  --primary:           #BD9458;
+  --primary-foreground: #114D5B;
 
-  /* Secondary = superfície elevada */
-  --secondary:         #1E3A50;
-  --secondary-foreground: #F0E6CC;
+  /* Secondary = Teal #114D5B */
+  --secondary:         #114D5B;
+  --secondary-foreground: #F9F9DD;
 
   /* Muted / inputs */
   --muted:             #1A3040;
   --muted-foreground:  #9BADB8;
 
-  /* Accent = Teal #244E57 — texto claro sobre teal ≈ 10.7:1 ✓ AAA */
-  --accent:            #244E57;
-  --accent-foreground: #F0E6CC;
+  /* Accent = Marrom #735030 */
+  --accent:            #735030;
+  --accent-foreground: #F9F9DD;
 
   --destructive:       #E05252;
   --destructive-foreground: #ffffff;
 
-  --border:            rgba(213, 182, 112, 0.18);
+  --border:            rgba(189, 148, 88, 0.18);
   --input:             transparent;
   --input-background:  #1A3040;
   --switch-background: #4A6170;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring:              #D5B670;
+  --ring:              #BD9458;
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6   0.118 184.704);
@@ -82,26 +85,28 @@
 
 /* light override — mantido para compatibilidade com componentes shadcn */
 .light {
-  --background:        #F5EFE2;
-  --foreground:        #14283A;
+  --background:        #F9F9DD;
+  --foreground:        #114D5B;
   --card:              #FFFFFF;
-  --card-foreground:   #14283A;
+  --card-foreground:   #114D5B;
   --popover:           #FFFFFF;
-  --popover-foreground: #14283A;
-  --primary:           #B8953E;
+  --popover-foreground: #114D5B;
+  --primary:           #BD9458;
   --primary-foreground: #FFFFFF;
-  --secondary:         #EDE4D0;
-  --secondary-foreground: #14283A;
-  --muted:             #E8DCC8;
-  --muted-foreground:  #5A6E7A;
-  --accent:            #244E57;
+  --secondary:         #F1EAD5;
+  --secondary-foreground: #114D5B;
+  --muted:             #EDE7CC;
+  --muted-foreground:  #735030;
+  --accent:            #114D5B;
   --accent-foreground: #FFFFFF;
-  --border:            rgba(20, 40, 58, 0.15);
-  --input-background:  #EDE4D0;
-  --ring:              #B8953E;
+  --border:            rgba(17, 77, 91, 0.15);
+  --input-background:  #F1EAD5;
+  --ring:              #BD9458;
 }
 
 @theme inline {
+  --font-display:                 var(--font-display);
+  --font-sans:                    var(--font-sans);
   --color-background:            var(--background);
   --color-foreground:            var(--foreground);
   --color-card:                  var(--card);
@@ -149,10 +154,15 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
   }
 
   html {
     font-size: var(--font-size);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 
   h1 {

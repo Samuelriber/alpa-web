@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
-import { Heart, PawPrint, Menu, X, Instagram, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
+import { Heart, Menu, X, Instagram, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
+import alpaLogo from "../../assets/images/alpa-logo.png";
 
 const C = {
-  gold:      "#D5B670",
+  gold:      "#BD9458",
   goldLight: "#E8D4A0",
-  navy:      "#14283A",
+  navy:      "#114D5B",
   navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  text:      "#F0E6CC",
+  teal:      "#114D5B",
+  text:      "#F9F9DD",
   textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const BODY_FONT  = "'Inter', sans-serif";
-const SERIF_FONT = "'Playfair Display', Georgia, serif";
+const BODY_FONT  = "'Montserrat', sans-serif";
 
 const NAV_ITEMS = [
   { label: "Adoção",         to: "/adocao"       },
@@ -41,20 +41,7 @@ export default function Layout() {
 
             {/* Logo */}
             <NavLink to="/" className="flex items-center gap-3">
-              <div
-                className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: C.gold }}
-              >
-                <PawPrint className="w-5 h-5" style={{ color: C.navy }} />
-              </div>
-              <div className="leading-none">
-                <div className="text-base font-extrabold tracking-tight" style={{ color: C.gold, fontFamily: SERIF_FONT }}>
-                  ALPA
-                </div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: C.textMuted }}>
-                  Proteção aos Animais
-                </div>
-              </div>
+              <img src={alpaLogo} alt="ALPA – Associação Lafaietense de Proteção aos Animais" className="h-10 w-auto" />
             </NavLink>
 
             {/* Desktop Nav */}
@@ -147,13 +134,7 @@ export default function Layout() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: C.gold }}>
-                    <PawPrint className="w-5 h-5" style={{ color: C.navy }} />
-                  </div>
-                  <div>
-                    <div className="font-extrabold leading-none" style={{ fontFamily: SERIF_FONT, color: C.text }}>ALPA</div>
-                    <div className="text-[10px] uppercase tracking-widest" style={{ color: C.textMuted }}>Proteção aos Animais</div>
-                  </div>
+                  <img src={alpaLogo} alt="ALPA – Associação Lafaietense de Proteção aos Animais" className="h-10 w-auto" />
                 </div>
                 <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(155,173,184,0.55)" }}>
                   Fundada em 2012, dedicada ao resgate, cuidado e adoção responsável em Conselheiro Lafaiete/MG.

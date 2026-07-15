@@ -7,20 +7,20 @@ import {
 } from "lucide-react";
 
 const C = {
-  gold:      "#D5B670",
-  goldLight: "#E8D4A0",
-  goldDark:  "#B8953E",
-  navy:      "#14283A",
-  navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  bg:        "#0E0E10",
-  surface:   "#131C28",
-  text:      "#F0E6CC",
-  textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  gold:      "#BD9458",
+  goldLight: "#D7BF9B",
+  goldDark:  "#96773F",
+  navy:      "#114D5B",
+  navyDark:  "#0C3640",
+  teal:      "#735030",
+  bg:        "#0A1518",
+  surface:   "#0F2830",
+  text:      "#F9F9DD",
+  textMuted: "#A8BDB0",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const SERIF = "'Playfair Display', Georgia, serif";
+const SERIF = "'Bestigia', Georgia, serif";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1602241628512-459cdd3234fe?w=1600&h=900&fit=crop&auto=format";
@@ -55,25 +55,25 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-center bg-cover"
           style={{ backgroundImage: `url(${HERO_IMG})`, filter: "brightness(0.35)" }} />
         <div className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(11,26,38,0.90) 0%, rgba(20,40,58,0.55) 50%, rgba(36,78,87,0.45) 100%)" }} />
+          style={{ background: "linear-gradient(135deg, rgba(12,54,64,0.90) 0%, rgba(17,77,91,0.55) 50%, rgba(115,80,48,0.45) 100%)" }} />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center h-full py-24 lg:py-36">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold mb-6 border"
-              style={{ background: "rgba(213,182,112,0.12)", borderColor: "rgba(213,182,112,0.4)", color: C.goldLight }}>
+              style={{ background: "rgba(189,148,88,0.12)", borderColor: "rgba(189,148,88,0.4)", color: C.goldLight }}>
               <Star className="w-3 h-3" /> Animais esperando por você
             </div>
             <h1 className="text-5xl md:text-7xl text-white mb-6" style={{ fontFamily: SERIF, fontWeight: 900, lineHeight: 1.12 }}>
               Toda{" "}<em style={{ color: C.gold }}>vida</em><br />importa.
             </h1>
-            <p className="text-lg md:text-xl mb-10 max-w-xl leading-relaxed" style={{ color: "rgba(240,230,204,0.75)" }}>
+            <p className="text-lg md:text-xl mb-10 max-w-xl leading-relaxed" style={{ color: "rgba(249,249,221,0.75)" }}>
               A ALPA resgata, cuida e promove a adoção responsável de animais em Conselheiro Lafaiete e região desde 2012.
             </p>
             <div className="flex flex-wrap gap-8 mb-10">
               {[{ value:"1.400+", label:"Resgates" }, { value:"820+", label:"Adoções" }, { value:"180+", label:"Voluntários" }].map(s => (
                 <div key={s.label}>
                   <div className="text-2xl font-extrabold" style={{ color: C.gold }}>{s.value}</div>
-                  <div className="text-xs font-medium mt-0.5" style={{ color: "rgba(240,230,204,0.5)" }}>{s.label}</div>
+                  <div className="text-xs font-medium mt-0.5" style={{ color: "rgba(249,249,221,0.5)" }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -85,12 +85,12 @@ export default function HomePage() {
               </button>
               <button onClick={() => navigate("/adocao")}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105 active:scale-95 text-white"
-                style={{ border: "2px solid rgba(213,182,112,0.5)", background: "rgba(213,182,112,0.08)" }}>
+                style={{ border: "2px solid rgba(189,148,88,0.5)", background: "rgba(189,148,88,0.08)" }}>
                 <PawPrint className="w-4 h-4" /> Adotar
               </button>
               <button onClick={() => navigate("/voluntariado")}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm transition-all hover:scale-105 active:scale-95 text-white"
-                style={{ border: "2px solid rgba(36,78,87,0.7)", background: "rgba(36,78,87,0.25)" }}>
+                style={{ border: "2px solid rgba(115,80,48,0.7)", background: "rgba(115,80,48,0.25)" }}>
                 <HandHeart className="w-4 h-4" /> Apadrinhar
               </button>
             </div>
@@ -107,7 +107,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4"
-              style={{ background: "rgba(213,182,112,0.12)", color: C.gold }}>
+              style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}>
               <PawPrint className="w-3 h-3" /> Portal de Adoção
             </div>
             <h2 className="text-4xl md:text-5xl mb-4" style={{ fontFamily: SERIF, color: C.text, fontWeight: 700 }}>
@@ -137,7 +137,7 @@ export default function HomePage() {
                     <button className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-90 active:scale-95"
                       style={{ background: C.gold, color: C.navy }}>Adotar</button>
                     <button className="flex-1 py-2 rounded-xl text-xs font-bold border-2 transition-all active:scale-95"
-                      style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(36,78,87,0.18)" }}>Apadrinhar</button>
+                      style={{ borderColor: C.teal, color: C.goldLight, background: "rgba(115,80,48,0.18)" }}>Apadrinhar</button>
                   </div>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export default function HomePage() {
           <div className="text-center mt-10">
             <button onClick={() => navigate("/adocao")}
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold border-2 transition-all hover:scale-105 text-sm"
-              style={{ borderColor: C.gold, color: C.gold, background: "rgba(213,182,112,0.06)" }}>
+              style={{ borderColor: C.gold, color: C.gold, background: "rgba(189,148,88,0.06)" }}>
               Ver todos os animais <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -208,7 +208,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4"
-                style={{ background: "rgba(213,182,112,0.12)", color: C.gold }}>
+                style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}>
                 <HandHeart className="w-3 h-3" /> Voluntariado
               </div>
               <h2 className="text-4xl md:text-5xl mb-6" style={{ fontFamily: SERIF, color: C.text, fontWeight: 700 }}>Como Ajudar</h2>
@@ -248,7 +248,7 @@ export default function HomePage() {
               <p className="text-sm mb-6" style={{ color: C.textMuted }}>Nossa equipe entrará em contato em até 48h.</p>
               {volunteerOk ? (
                 <div className="flex flex-col items-center py-12 gap-3 text-center">
-                  <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "rgba(213,182,112,0.15)" }}>
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "rgba(189,148,88,0.15)" }}>
                     <Heart className="w-7 h-7" style={{ color: C.gold }} />
                   </div>
                   <h4 className="font-bold text-lg" style={{ color: C.text }}>Obrigado!</h4>
@@ -298,20 +298,20 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-5"
-                style={{ background: "rgba(213,182,112,0.12)", color: C.goldLight }}>
+                style={{ background: "rgba(189,148,88,0.12)", color: C.goldLight }}>
                 <Shield className="w-3 h-3" /> Prestação de Contas
               </div>
               <h2 className="text-4xl md:text-5xl text-white mb-5" style={{ fontFamily: SERIF, fontWeight: 700, lineHeight: 1.2 }}>
                 Transparência total para nossos doadores
               </h2>
-              <p className="leading-relaxed max-w-xl" style={{ color: "rgba(240,230,204,0.7)" }}>
+              <p className="leading-relaxed max-w-xl" style={{ color: "rgba(249,249,221,0.7)" }}>
                 Todo recurso arrecadado é rastreável. Relatórios mensais disponibilizados para doadores. Auditoria externa certificada.
               </p>
               <div className="flex gap-10 mt-8">
                 {[{ v:"R$ 480K", l:"Captado em 2024" }, { v:"93%", l:"Para os animais" }, { v:"100%", l:"Auditado" }].map(s => (
                   <div key={s.l}>
                     <div className="font-extrabold text-2xl" style={{ color: C.gold }}>{s.v}</div>
-                    <div className="text-xs mt-0.5" style={{ color: "rgba(213,182,112,0.55)" }}>{s.l}</div>
+                    <div className="text-xs mt-0.5" style={{ color: "rgba(189,148,88,0.55)" }}>{s.l}</div>
                   </div>
                 ))}
               </div>
@@ -322,13 +322,13 @@ export default function HomePage() {
               </button>
             </div>
             <div className="rounded-3xl p-8 flex flex-col items-center gap-5 min-w-72 w-full max-w-sm"
-              style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(213,182,112,0.22)", backdropFilter: "blur(8px)" }}>
-              <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(213,182,112,0.15)" }}>
+              style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(189,148,88,0.22)", backdropFilter: "blur(8px)" }}>
+              <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(189,148,88,0.15)" }}>
                 <Lock className="w-8 h-8" style={{ color: C.gold }} />
               </div>
               <div className="text-center">
                 <h4 className="font-bold text-lg mb-1" style={{ color: C.text }}>Área do Doador</h4>
-                <p className="text-sm" style={{ color: "rgba(240,230,204,0.6)" }}>
+                <p className="text-sm" style={{ color: "rgba(249,249,221,0.6)" }}>
                   Acesse relatórios, veja o impacto da sua doação e acompanhe os projetos.
                 </p>
               </div>
@@ -346,7 +346,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4"
-              style={{ background: "rgba(213,182,112,0.1)", color: C.gold }}>
+              style={{ background: "rgba(189,148,88,0.1)", color: C.gold }}>
               <Star className="w-3 h-3" /> Parceiros e Apoiadores
             </div>
             <h2 className="text-4xl md:text-5xl mb-4" style={{ fontFamily: SERIF, color: C.text, fontWeight: 700 }}>
@@ -388,7 +388,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="font-bold text-xl mb-1" style={{ fontFamily: SERIF, color: C.text }}>Fique por dentro</h3>
-              <p className="text-sm" style={{ color: "rgba(155,173,184,0.7)" }}>Novidades, resgates e histórias de adoção da ALPA.</p>
+              <p className="text-sm" style={{ color: "rgba(168,189,176,0.7)" }}>Novidades, resgates e histórias de adoção da ALPA.</p>
             </div>
             {newsletterOk ? (
               <div className="flex items-center gap-2 font-semibold text-sm" style={{ color: C.gold }}>

@@ -2,19 +2,19 @@ import { useState } from "react";
 import { HandHeart, Users, Utensils, Heart, Camera, Car, Stethoscope, CheckCircle } from "lucide-react";
 
 const C = {
-  gold:      "#D5B670",
-  goldLight: "#E8D4A0",
-  navy:      "#14283A",
-  navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  bg:        "#0E0E10",
-  surface:   "#131C28",
-  text:      "#F0E6CC",
-  textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  gold:      "#BD9458",
+  goldLight: "#D7BF9B",
+  navy:      "#114D5B",
+  navyDark:  "#0C3640",
+  teal:      "#735030",
+  bg:        "#0A1518",
+  surface:   "#0F2830",
+  text:      "#F9F9DD",
+  textMuted: "#A8BDB0",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const SERIF = "'Playfair Display', Georgia, serif";
+const SERIF = "'Bestigia', Georgia, serif";
 
 const AREAS = [
   { icon: <Users      className="w-6 h-6" />, title: "Cuidados diretos",    desc: "Banho, tosa, passeios, socialização e cuidados pós-cirúrgicos.", color: C.teal },
@@ -43,7 +43,7 @@ export default function VoluntariadoPage() {
       <section className="py-20 px-4 text-center" style={{ background: `linear-gradient(180deg, ${C.navyDark} 0%, ${C.surface} 100%)`, borderBottom: `1px solid ${C.border}` }}>
         <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6"
-            style={{ background: "rgba(213,182,112,0.12)", color: C.gold }}>
+            style={{ background: "rgba(189,148,88,0.12)", color: C.gold }}>
             <HandHeart className="w-3 h-3" /> Voluntariado
           </div>
           <h1 className="text-5xl md:text-6xl font-black mb-4" style={{ fontFamily: SERIF, color: C.text, lineHeight: 1.15 }}>

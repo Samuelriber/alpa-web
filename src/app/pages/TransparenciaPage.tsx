@@ -1,19 +1,19 @@
 import { Shield, Lock, FileText, TrendingUp, CheckCircle, Download, Eye } from "lucide-react";
 
 const C = {
-  gold:      "#D5B670",
-  goldLight: "#E8D4A0",
-  navy:      "#14283A",
-  navyDark:  "#0B1A26",
-  teal:      "#244E57",
-  bg:        "#0E0E10",
-  surface:   "#131C28",
-  text:      "#F0E6CC",
-  textMuted: "#9BADB8",
-  border:    "rgba(213,182,112,0.18)",
+  gold:      "#BD9458",
+  goldLight: "#D7BF9B",
+  navy:      "#114D5B",
+  navyDark:  "#0C3640",
+  teal:      "#735030",
+  bg:        "#0A1518",
+  surface:   "#0F2830",
+  text:      "#F9F9DD",
+  textMuted: "#A8BDB0",
+  border:    "rgba(189,148,88,0.18)",
 } as const;
 
-const SERIF = "'Playfair Display', Georgia, serif";
+const SERIF = "'Bestigia', Georgia, serif";
 
 const RELATORIOS = [
   { mes:"Maio 2025",     arrecadado:"R$ 42.300", gasto:"R$ 39.400", animais:48, status:"Disponível" },
@@ -47,13 +47,13 @@ export default function TransparenciaPage() {
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
           <div className="flex-1 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-6"
-              style={{ background: "rgba(213,182,112,0.12)", color: C.goldLight }}>
+              style={{ background: "rgba(189,148,88,0.12)", color: C.goldLight }}>
               <Shield className="w-3 h-3" /> Prestação de Contas
             </div>
             <h1 className="text-5xl md:text-6xl font-black mb-4 text-white" style={{ fontFamily: SERIF, lineHeight: 1.15 }}>
               Transparência <em style={{ color: C.gold }}>total</em>
             </h1>
-            <p className="text-lg mb-8 max-w-lg" style={{ color: "rgba(240,230,204,0.75)" }}>
+            <p className="text-lg mb-8 max-w-lg" style={{ color: "rgba(249,249,221,0.75)" }}>
               Todo centavo doado é rastreável. Relatórios mensais publicados para nossos doadores cadastrados.
             </p>
             <div className="flex flex-wrap gap-10">
@@ -65,7 +65,7 @@ export default function TransparenciaPage() {
               ].map(s => (
                 <div key={s.l}>
                   <div className="font-extrabold text-2xl" style={{ color: C.gold }}>{s.v}</div>
-                  <div className="text-xs mt-0.5" style={{ color: "rgba(213,182,112,0.55)" }}>{s.l}</div>
+                  <div className="text-xs mt-0.5" style={{ color: "rgba(189,148,88,0.55)" }}>{s.l}</div>
                 </div>
               ))}
             </div>
@@ -73,13 +73,13 @@ export default function TransparenciaPage() {
 
           {/* Card de acesso */}
           <div className="rounded-3xl p-8 flex flex-col items-center gap-5 min-w-72 w-full max-w-sm"
-            style={{ background: "rgba(255,255,255,0.06)", border: `1px solid rgba(213,182,112,0.22)`, backdropFilter: "blur(8px)" }}>
-            <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(213,182,112,0.15)" }}>
+            style={{ background: "rgba(255,255,255,0.06)", border: `1px solid rgba(189,148,88,0.22)`, backdropFilter: "blur(8px)" }}>
+            <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(189,148,88,0.15)" }}>
               <Lock className="w-8 h-8" style={{ color: C.gold }} />
             </div>
             <div className="text-center">
               <h4 className="font-bold text-lg mb-1" style={{ color: C.text }}>Área do Doador</h4>
-              <p className="text-sm" style={{ color: "rgba(240,230,204,0.6)" }}>
+              <p className="text-sm" style={{ color: "rgba(249,249,221,0.6)" }}>
                 Relatórios completos, recibos de doação e acompanhamento do impacto.
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function TransparenciaPage() {
               style={{ background: C.gold, color: C.navy }}>
               <Lock className="w-4 h-4" /> Acessar como Doador
             </button>
-            <p className="text-xs" style={{ color: "rgba(213,182,112,0.45)" }}>
+            <p className="text-xs" style={{ color: "rgba(189,148,88,0.45)" }}>
               Ainda não doa?{" "}
               <span className="underline cursor-pointer" style={{ color: C.gold }}>Faça sua primeira doação</span>
             </p>
@@ -144,10 +144,10 @@ export default function TransparenciaPage() {
                     <td className="px-5 py-4 text-sm" style={{ color: C.text }}>{r.animais} animais</td>
                     <td className="px-5 py-4">
                       <div className="flex gap-2">
-                        <button className="p-1.5 rounded-lg transition-all hover:scale-110" style={{ background: "rgba(213,182,112,0.1)", color: C.gold }} title="Visualizar">
+                        <button className="p-1.5 rounded-lg transition-all hover:scale-110" style={{ background: "rgba(189,148,88,0.1)", color: C.gold }} title="Visualizar">
                           <Eye className="w-4 h-4" />
                         </button>
-                        <button className="p-1.5 rounded-lg transition-all hover:scale-110" style={{ background: "rgba(213,182,112,0.1)", color: C.gold }} title="Baixar PDF">
+                        <button className="p-1.5 rounded-lg transition-all hover:scale-110" style={{ background: "rgba(189,148,88,0.1)", color: C.gold }} title="Baixar PDF">
                           <Download className="w-4 h-4" />
                         </button>
                       </div>
